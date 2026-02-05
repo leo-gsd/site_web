@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<form method="get" action="">
+    <p>
+        Veuillez indiquer la tranche d'âge dans laquelle vous vous situez :<br>
+        <input type="radio" name="age" value="moins15" id="moins15"> <label for="moins15">Moins de 15 ans</label><br>
+        <input type="radio" name="age" value="medium15-25" id="medium15-25"> <label for="medium15-25">15-25 ans</label><br>
+        <input type="radio" name="age" value="medium25-40" id="medium25-40"> <label for="medium25-40">25-40 ans</label><br>
+        <input type="radio" name="age" value="plus40" id="plus40"> <label for="plus40">Plus de 40 ans</label>
+    </p>
+</form>
+<form method="get" action="">
+    <p>
+        <label for="pays">Dans quel pays habitez-vous ?</label><br>
+        <select name="pays" id="pays">
+            <option value="espagne">Espagne</option>
+            <option value="royaume-uni">Royaume-Uni</option>
+            <option value="canada">Canada</option>
+            <option value="japon">Japon</option>
+            <option value="france">france</option>
+        </select>
+    </p>
+</form>
+<form method="get" action="">
+    <fieldset>
+       <legend>Vos coordonnées</legend> <!-- Titre du fieldset --> 
+       <label for="nom">Quel est votre nom ?</label>
+       <input type="text" name="nom" id="nom">
+       <label for="prenom">Quel est votre prénom ?</label>
+       <input type="text" name="prenom" id="prenom">
+       <label for="email">Quel est votre e-mail ?</label>
+       <input type="email" name="email" id="email">
+    </fieldset>
+    <fieldset>
+       <legend>Votre souhait</legend> <!-- Titre du fieldset -->
+       <p>
+          Faites un souhait que vous voudriez voir exaucé :
+          <input type="radio" name="souhait" value="riche" id="riche"> <label for="riche">Être riche</label>
+          <input type="radio" name="souhait" value="celebre" id="celebre"> <label for="celebre">Être célèbre</label>
+          <input type="radio" name="souhait" value="intelligent" id="intelligent"> <label for="intelligent">Être <strong>encore</strong> plus intelligent</label>
+          <input type="radio" name="souhait" value="autre" id="autre"> <label for="autre">Autre...</label>
+       </p>
+       <p>
+          <label for="precisions">Si "Autre", veuillez préciser :</label>
+          <textarea name="precisions" id="precisions" cols="40" rows="4"></textarea>
+       </p>
+    </fieldset>
+  </form>
+  <input type="submit" value="Envoyer">

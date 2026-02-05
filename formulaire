@@ -1,0 +1,92 @@
+  <!DOCTYPE html>
+  <html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Formulaire dynamique</title>
+  
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+  
+      form {
+        margin-bottom: 20px;
+      }
+  
+      .item {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+  
+      button {
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+  <body>
+  
+    <h1>Formulaire</h1>
+  
+    <form id="formulaire">
+      <input type="text" id="nom" placeholder="Nom" required><br><br>
+      <input type="email" id="email" placeholder="Email" required><br><br>
+      <button type="submit">Envoyer</button>
+    </form>
+  
+    <h2>Données enregistrées</h2>
+    <div id="resultat"></div>
+  
+    <script>
+      // Sélection des éléments
+      const form = document.getElementById("formulaire");
+      const resultat = document.getElementById("resultat");
+      const nomInput = document.getElementById("nom");
+      const emailInput = document.getElementById("email");
+  
+      // Stockage des données
+      let donnees = [];
+  
+      // Soumission du formulaire
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+  
+        const nouvelleDonnee = {
+          nom: nomInput.value,
+          email: emailInput.value
+        };
+  
+        donnees.push(nouvelleDonnee);
+        afficherDonnees();
+        form.reset();
+      });
+  
+      // Affichage des données
+      function afficherDonnees() {
+        resultat.innerHTML = "";
+  
+        donnees.forEach(function (item, index) {
+          const div = document.createElement("div");
+          div.className = "item";
+  
+          div.innerHTML = `
+            <strong>${item.nom}</strong><br>
+            ${item.email}<br>
+            <button onclick="supprimer(${index})">Supprimer</button>
+          `;
+  
+          resultat.appendChild(div);
+        });
+      }
+  
+      // Suppression
+      function supprimer(index) {
+        donnees.splice(index, 1);
+        afficherDonnees();
+      }
+    </script>
+  
+  </body>
+  </html>
+  

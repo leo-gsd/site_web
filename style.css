@@ -1,0 +1,131 @@
+.titre-principal {
+    color: blue;
+    font-size: 48px;
+    text-decoration: underline;
+    text-align: center;
+}
+
+.paragraphe-principal {
+    color: rgb(0, 15, 128);
+    font-size: 24px;
+    font-family: Arial, serif;
+}
+
+body {
+    background-color: rgb(255, 255, 255);
+}
+
+.bloc {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.bloc-haut section + section {
+    margin-top: 20px;
+}
+
+.bloc-questionnaire h2,
+.bloc-historique h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.grid-questionnaire {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "personnelle souhait"
+        "conseils submit";
+    gap: 20px;
+}
+
+.zone-personnelle {
+    grid-area: personnelle;
+}
+
+.zone-souhait {
+    grid-area: souhait;
+}
+
+.zone-conseils {
+    grid-area: conseils;
+}
+
+.zone-submit {
+    grid-area: submit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.zone-personnelle fieldset,
+.zone-souhait fieldset {
+    margin-top: 10px;
+}
+
+.zone-personnelle input[type="text"],
+.zone-personnelle input[type="email"],
+.zone-souhait textarea,
+.zone-conseils textarea {
+    width: 100%;
+    max-width: 280px;
+    padding: 8px 10px;
+    border: 2px solid #777;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+.zone-souhait textarea,
+.zone-conseils textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.zone-personnelle input[type="radio"],
+.zone-souhait input[type="radio"] {
+    transform: scale(1.1);
+    margin-right: 6px;
+}
+
+.image-principal {
+    height: 400px;
+    width: 400px;
+    margin: 40px 625px 8px 625px
+}
+
+a:visited {
+    color: rgb(255, 0, 174);
+}
+
+a:active {
+    background-color: #ff0000;
+}
+
+.mon-element:hover {
+    background-color: #777373;
+    color: rgb(0, 0, 0);
+}
+
+h1:hover {
+    color: #3c06ff;
+}
+
+p:hover {
+    color: #3c06ff;
+}
+
+.item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+
+

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synexa</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <img class="image-principal" src="logo.png" alt="Logo du site Synexa" />
+    </header>
+
+    <main>
+        <!-- Bloc 1 : partie haute -->
+        <div class="bloc bloc-haut">
+            <section>
+                <h1 class="titre-principal">Bienvenue</h1>
+                <p>Voici mon site <br> celui-ci est un test.</p>
+                <p class="paragraphe-principal">Ici est présent un paragraphe.</p>
+            </section>
+
+            <section>
+                <h2>Listes d'exemples</h2>
+                <h3>Liste 1</h3>
+                <ul>
+                    <li>Médicament</li>
+                    <li>Alimentation</li>
+                    <li>Vêtement</li>
+                </ul>
+
+                <h3>Liste 2</h3>
+                <ol>
+                    <li>Programme</li>
+                    <li>Livre</li>
+                    <li>Film</li>
+                </ol>
+            </section>
+
+            <section>
+                <div class="mon-element">
+                    <h2>Ma page de pseudo-classes</h2>
+                    <p>Les pseudo-classes sont très importantes afin de créer des apparences dynamiques en fonction
+                        des interactions avec les utilisateurs.</p>
+                </div>
+
+                <p><em>Pour aller plus loin :</em></p>
+                <p>
+                    <a class="mon-element" href="https://openclassrooms.com/fr/" target="_blank"
+                        rel="noopener noreferrer">
+                        Accédez à OpenClassrooms
+                    </a>
+                    <br><br>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                        Accédez à GitHub
+                    </a>
+                </p>
+            </section>
+        </div>
+
+        <!-- Bloc 2 : questionnaire en 4 parties -->
+        <div class="bloc bloc-questionnaire">
+            <h2>Formulaire de retour</h2>
+
+            <form id="questionnaire" method="get" action="">
+                <div class="grid-questionnaire">
+                    <!-- Haut gauche : partie personnelle -->
+                    <div class="zone-personnelle">
+                        <h3>Informations personnelles</h3>
+
+                        <p>
+                            <label for="pays">Dans quel pays habitez-vous ?</label><br>
+                            <select name="pays" id="pays">
+                                <option value="canada">Canada</option>
+                                <option value="japon">Japon</option>
+                                <option value="france">France</option>
+                                <option value="albanie">Albanie</option>
+                                <option value="allemagne">Allemagne</option>
+                                <option value="andorre">Andorre</option>
+                                <option value="autriche">Autriche</option>
+                                <option value="biélorussie">Biélorussie</option>
+                                <option value="belgique">Belgique</option>
+                                <option value="bosnie-herzégovine">Bosnie-Herzégovine</option>
+                                <option value="bulgarie">Bulgarie</option>
+                                <option value="croatie">Croatie</option>
+                                <option value="danemark">Danemark</option>
+                                <option value="espagne">Espagne</option>
+                                <option value="estonie">Estonie</option>
+                                <option value="finlande">Finlande</option>
+                                <option value="france">France</option>
+                                <option value="grèce">Grèce</option>
+                                <option value="hongrie">Hongrie</option>
+                                <option value="irlande">Irlande</option>
+                                <option value="islande">Islande</option>
+                                <option value="italie">Italie</option>
+                                <option value="kosovo">Kosovo</option>
+                                <option value="lettonie">Lettonie</option>
+                                <option value="liechtenstein">Liechtenstein</option>
+                                <option value="lituanie">Lituanie</option>
+                                <option value="luxembourg">Luxembourg</option>
+                                <option value="malte">Malte</option>
+                                <option value="moldavie">Moldavie</option>
+                                <option value="monaco">Monaco</option>
+                                <option value="monténégro">Monténégro</option>
+                                <option value="norvège">Norvège</option>
+                                <option value="pays-bas">Pays-Bas</option>
+                                <option value="pologne">Pologne</option>
+                                <option value="portugal">Portugal</option>
+                                <option value="république-tchèque">République tchèque</option>
+                                <option value="roumanie">Roumanie</option>
+                                <option value="royaume-uni">Royaume-Uni</option>
+                                <option value="russie">Russie</option>
+                                <option value="saint-marin">Saint-Marin</option>
+                                <option value="serbie">Serbie</option>
+                                <option value="slovaquie">Slovaquie</option>
+                                <option value="slovénie">Slovénie</option>
+                                <option value="suède">Suède</option>
+                                <option value="suisse">Suisse</option>
+                                <option value="ukraine">Ukraine</option>
+                                <option value="vatican">Vatican</option>
+                        </p>
+
+                        <fieldset>
+                            <legend>Vos coordonnées</legend>
+                            <input type="text" name="name" id="name"><br><br>
+                            <label for="prenom">Quel est votre prénom ?</label><br>
+                            <input type="text" name="prenom" id="prenom"><br><br>
+                            <label for="email">Quel est votre e-mail ?</label><br>
+                            <input type="email" name="email" id="email">
+                        </fieldset>
+
+                        <p>
+                            Veuillez indiquer la tranche d'âge dans laquelle vous vous situez :<br>
+                            <input type="radio" name="age" value="moins15" id="moins15">
+                            <label for="moins15">Moins de 15 ans</label><br>
+                            <input type="radio" name="age" value="medium15-25" id="medium15-25">
+                            <label for="medium15-25">15-25 ans</label><br>
+                            <input type="radio" name="age" value="medium25-40" id="medium25-40">
+                            <label for="medium25-40">25-40 ans</label><br>
+                            <input type="radio" name="age" value="plus40" id="plus40">
+                            <label for="plus40">Plus de 40 ans</label>
+                        </p>
+                    </div>
+
+                    <!-- Haut droite : souhait -->
+                    <div class="zone-souhait">
+                        <h3>Votre souhait</h3>
+                        <fieldset>
+                            <legend>Votre souhait</legend>
+                            <p>
+                                Faites un souhait que vous voudriez voir exaucé :</p>
+                            <p>
+                                <input type="radio" name="souhait" value="riche" id="riche">
+                                <label for="riche">Être riche</label><br>
+                                <input type="radio" name="souhait" value="celebre" id="celebre">
+                                <label for="celebre">Être célèbre</label><br>
+                                <input type="radio" name="souhait" value="intelligent" id="intelligent">
+                                <label for="intelligent">Être <strong>encore</strong> plus intelligent</label><br>
+                                <input type="radio" name="souhait" value="autre" id="autre">
+                                <label for="autre">Autre...</label>
+                            </p>
+                            <p>
+                                <label for="precisions">Si "Autre", veuillez préciser :</label>
+                                <textarea name="precisions" id="precisions" cols="40" rows="4"></textarea>
+                            </p>
+                        </fieldset>
+                    </div>
+
+                    <!-- Bas gauche : conseils -->
+                    <div class="zone-conseils">
+                        <h3>Conseils pour améliorer le site</h3>
+                        <p>
+                            <label for="ameliorer">Des conseils pour améliorer mon site ?</label><br>
+                            <textarea name="ameliorer" id="ameliorer" rows="5"></textarea>
+                        </p>
+                    </div>
+
+                    <!-- Bas droite : bouton d'envoi -->
+                    <div class="zone-submit">
+                        <h3>Validation</h3>
+                        <p>
+                            <input type="submit" value="Envoyer le questionnaire complet">
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bloc 3 : historique des réponses -->
+        <div class="bloc bloc-historique">
+            <h2>Historique des réponses au questionnaire</h2>
+            <div id="resultat-questionnaire"></div>
+        </div>
+
+    </main>
+
+    <script>
+        // === Questionnaire principal (formulaire de retour) ===
+        const questionnaireForm = document.getElementById("questionnaire");
+        const resultatQuestionnaire = document.getElementById("resultat-questionnaire");
+
+        let reponsesQuestionnaire = [];
+
+        questionnaireForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const avis = document.getElementById("ameliorer").value;
+            const ageInput = document.querySelector('input[name="age"]:checked');
+            const age = ageInput ? ageInput.value : "non précisé";
+
+            const pays = document.getElementById("pays").value;
+            const nom = document.getElementById("nom").value;
+            const prenom = document.getElementById("prenom").value;
+            const email = document.getElementById("email").value;
+
+            const souhaitInput = document.querySelector('input[name="souhait"]:checked');
+            const souhait = souhaitInput ? souhaitInput.value : "non précisé";
+
+            const precisions = document.getElementById("precisions").value;
+
+            const nouvelleReponse = {
+                avis,
+                age,
+                pays,
+                nom,
+                prenom,
+                email,
+                souhait,
+                precisions
+            };
+
+            reponsesQuestionnaire.push(nouvelleReponse);
+            afficherReponsesQuestionnaire();
+            questionnaireForm.reset();
+        });
+
+        function afficherReponsesQuestionnaire() {
+            resultatQuestionnaire.innerHTML = "";
+
+            reponsesQuestionnaire.forEach(function (rep, index) {
+                const div = document.createElement("div");
+                div.className = "item";
+
+                div.innerHTML = `
+                    <strong>${rep.prenom} ${rep.nom}</strong> (${rep.email})<br>
+                    Pays : ${rep.pays} – Âge : ${rep.age}<br>
+                    Souhait : ${rep.souhait}<br>
+                    Précisions : ${rep.precisions || "Aucune"}<br>
+                    Commentaire : ${rep.avis || "Aucun"}<br>
+                    <button type="button" onclick="supprimerReponse(${index})">Supprimer cette réponse</button>
+                `;
+
+                resultatQuestionnaire.appendChild(div);
+            });
+        }
+
+        function supprimerReponse(index) {
+            reponsesQuestionnaire.splice(index, 1);
+            afficherReponsesQuestionnaire();
+        }
+    </script>
+</body>
+
+</html>
