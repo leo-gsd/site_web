@@ -105,12 +105,11 @@ a:visited {
 }
 
 a:active {
-    background-color: #ff0000;
+    background-color: #0044ff;
 }
 
 .mon-element:hover {
-    background-color: #777373;
-    color: rgb(0, 0, 0);
+    color: rgb(43, 0, 255);
 }
 
 h1:hover {
