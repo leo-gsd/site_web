@@ -126,5 +126,8 @@ p:hover {
     margin-bottom: 10px;
 }
 
-
-
+.logo-compte{
+    height: 160px;
+    width: 160px;
+    align-items:first baseline ;
+}

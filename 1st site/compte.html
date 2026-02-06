@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>compte</title>
+    <link href="compte.css" rel="stylesheet">
+</head>
+<body>
+    <img class="logo-compte" src="compte.logo.jpg" alt="logo-compte" />
+<div class="container">
+    <header>
+        <h1>📦 Système de Sauvegarde</h1>
+        <p class="subtitle">Gérez vos données en toute sécurité</p>
+    </header>
+
+    <main>
+        <!-- Section Ajout de données -->
+        <section class="card">
+            <h2>Ajouter des données</h2>
+            <form id="dataForm">
+                <div class="form-group">
+                    <label for="dataKey">Clé :</label>
+                    <input type="text" id="dataKey" placeholder="Ex: utilisateur_1" required>
+                </div>
+                <div class="form-group">
+                    <label for="dataValue">Valeur :</label>
+                    <textarea id="dataValue" rows="4" placeholder="Ex: { nom: 'Dupont', prenom: 'Jean' }" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Sauvegarder</button>
+            </form>
+        </section>
+
+        <!-- Section Recherche -->
+        <section class="card">
+            <h2>Rechercher des données</h2>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher par clé...">
+                <button onclick="searchData()" class="btn btn-secondary">🔍 Rechercher</button>
+            </div>
+            <div id="searchResult" class="result-box"></div>
+        </section>
+
+        <!-- Section Liste des données -->
+        <section class="card">
+            <div class="header-with-action">
+                <h2>Données sauvegardées</h2>
+                <button onclick="loadAllData()" class="btn btn-secondary">🔄 Actualiser</button>
+            </div>
+            <div id="dataList" class="data-list"></div>
+        </section>
+
+        <!-- Section Export/Import -->
+        <section class="card">
+            <h2>Gestion des sauvegardes</h2>
+            <div class="action-buttons">
+                <button onclick="exportData()" class="btn btn-success">📥 Exporter tout</button>
+                <button onclick="document.getElementById('importFile').click()" class="btn btn-info">📤 Importer</button>
+                <button onclick="clearAllData()" class="btn btn-danger">🗑️ Tout supprimer</button>
+            </div>
+            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+        </section>
+
+        <!-- Statistiques -->
+        <section class="card stats">
+            <h2>Statistiques</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Total d'entrées :</span>
+                    <span class="stat-value" id="totalEntries">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Espace utilisé :</span>
+                    <span class="stat-value" id="storageSize">0 KB</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 - Système de Sauvegarde de Données</p>
+    </footer>
+</div>
+
+<!-- Modal de confirmation -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Confirmation</h3>
+        <p id="modalMessage"></p>
+        <div class="modal-actions">
+            <button onclick="closeModal()" class="btn btn-secondary">Annuler</button>
+            <button id="modalConfirm" class="btn btn-danger">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+   <!-- Page de connexion/inscription -->
+   <div id="authPage" class="page active">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <h1>Authentification</h1>
+            </div>
+
+            <!-- Onglets -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="login">Connexion</button>
+                <button class="tab-btn" data-tab="register">Inscription</button>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <div id="loginForm" class="form-container active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <span class="icon">📧</span>
+                            Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            placeholder="votre@email.com" 
+                            required
+                            autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <span class="icon">🔒</span>
+                            Mot de passe
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                placeholder="••••••••" 
+                                required
+                                autocomplete="current-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Se connecter
+                    </button>
+                </form>
+            </div>
+
+            <!-- Formulaire d'inscription -->
+            <div id="registerForm" class="form-container">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerName">
+                            <span class="icon">👤</span>
+                            Nom complet
+                        </label>
+                        <input 
+                            type="text" 
+                            id="registerName" 
+                            placeholder="Jean Dupont" 
+                            required
+                            autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            <span class="icon">📧</span>
+                            Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="registerEmail" 
+                            placeholder="votre@email.com" 
+                            required
+                            autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            <span class="icon">🔒</span>
+                            Mot de passe
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="registerPassword" 
+                                placeholder="••••••••" 
+                                required
+                                minlength="6"
+                                autocomplete="new-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                                👁️
+                            </button>
+                        </div>
+                        <small class="hint">Minimum 6 caractères</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">
+                            <span class="icon">🔒</span>
+                            Confirmer le mot de passe
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="registerConfirmPassword" 
+                                placeholder="••••••••" 
+                                required
+                                minlength="6"
+                                autocomplete="new-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('registerConfirmPassword')">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span>J'accepte les conditions d'utilisation</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        S'inscrire
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page du tableau de bord (après connexion) -->
+<div id="dashboardPage" class="page">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-small">🔐</div>
+                    <h2>Mon Espace</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <span id="userInitials">JD</span>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName">Jean Dupont</span>
+                            <span class="user-email" id="userEmail">jean@email.com</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-logout" onclick="handleLogout()">
+                        🚪 Déconnexion
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenu principal -->
+        <main class="dashboard-main">
+            <div class="welcome-section">
+                <h1>Bienvenue, <span id="welcomeName">Jean</span> ! 👋</h1>
+                <p class="welcome-text">Vous êtes connecté avec succès à votre espace personnel.</p>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Utilisateurs</h3>
+                        <p class="stat-number" id="totalUsers">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3>Dernière connexion</h3>
+                        <p class="stat-text" id="lastLogin">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-content">
+                        <h3>Membre depuis</h3>
+                        <p class="stat-text" id="memberSince">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations du compte -->
+            <div class="account-section">
+                <h2>Informations du compte</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Nom complet :</span>
+                        <span class="info-value" id="accountName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email :</span>
+                        <span class="info-value" id="accountEmail">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Statut :</span>
+                        <span class="status-badge active">Actif</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Type de compte :</span>
+                        <span class="info-value">Standard</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions rapides -->
+            <div class="quick-actions">
+                <h2>Actions rapides</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="showModal('Modifier le profil', 'Fonctionnalité à venir...')">
+                        <div class="action-icon">✏️</div>
+                        <div class="action-text">
+                            <h3>Modifier le profil</h3>
+                            <p>Mettez à jour vos informations</p>
+                        </div>
+                    </button>
+                    <button class="action-card" onclick="showModal('Changer le mot de passe', 'Fonctionnalité à venir...')">
+                        <div class="action-icon">🔑</div>
+                        <div class="action-text">
+                            <h3>Changer le mot de passe</h3>
+                            <p>Sécurisez votre compte</p>
+                        </div>
+                    </button>
+                    <button class="action-card" onclick="showAllUsers()">
+                        <div class="action-icon">📋</div>
+                        <div class="action-text">
+                            <h3>Voir tous les utilisateurs</h3>
+                            <p>Liste des comptes enregistrés</p>
+                        </div>
+                    </button>
+                    <button class="action-card" onclick="showModal('Paramètres', 'Fonctionnalité à venir...')">
+                        <div class="action-icon">⚙️</div>
+                        <div class="action-text">
+                            <h3>Paramètres</h3>
+                            <p>Configurez vos préférences</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Toast pour les notifications -->
+<div id="toast" class="toast"></div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Titre</h3>
+            <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            Contenu du modal
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+<script src="compte.js"></script>
